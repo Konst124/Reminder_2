@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Напоминалка лекарств</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>НАПОМИНАЛКА ЛЕКАРСТВ</h1>
+      <p id="status" class="status">Загрузка...</p>
+    </header>
+
+    <section class="controls" aria-label="Управление">
+      <button id="permBtn" class="primary">ВКЛЮЧИТЬ УВЕДОМЛЕНИЯ</button>
+      <button id="installBtn" class="accent" hidden>УСТАНОВИТЬ НА ТЕЛЕФОН</button>
+      <button id="testBtn">ТЕСТ ЗВУКА</button>
+      <button id="stopBtn" class="danger">СТОП ЗВУК</button>
+      <button id="minusBtn" class="small">А−</button>
+      <button id="plusBtn" class="small accent">А+ КРУПНЕЕ</button>
+    </section>
+
+    <main id="list" class="list"></main>
+
+    <footer>
+      Нажмите на время, чтобы изменить его. Кнопка «НЕ ПРИНЯТО» отмечает приём.<br>
+      Уведомления приходят, пока страница открыта. Дозы и время сверьте с врачом.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

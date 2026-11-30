@@ -1,0 +1,19 @@
+{
+  "name": "Напоминалка лекарств",
+  "short_name": "Лекарства",
+  "description": "Напоминания о приёме лекарств с крупным шрифтом и звуком",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0e",
+  "theme_color": "#0b0b0e",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

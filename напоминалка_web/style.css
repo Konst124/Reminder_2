@@ -1,0 +1,144 @@
+:root {
+  --scale: 1;
+  --bg: #0b0b0e;
+  --card: #22242a;
+  --text: #ffffff;
+  --muted: #d5d5dc;
+  --accent: #ffdb33;
+  --ok: #5cdb73;
+  --btn: #2f3d55;
+  --danger: #5a2b2b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  font-size: calc(22px * var(--scale));
+  line-height: 1.3;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: calc(14px * var(--scale));
+}
+
+h1 {
+  margin: calc(6px * var(--scale)) 0;
+  color: var(--accent);
+  font-size: calc(36px * var(--scale));
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.status {
+  margin: calc(6px * var(--scale)) 0 calc(14px * var(--scale));
+  font-size: calc(23px * var(--scale));
+  color: var(--text);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10px * var(--scale));
+  margin-bottom: calc(16px * var(--scale));
+}
+
+button, input[type="time"] {
+  font-family: inherit;
+  font-size: calc(22px * var(--scale));
+  min-height: calc(64px * var(--scale));
+  border: 0;
+  border-radius: calc(12px * var(--scale));
+  color: var(--text);
+  background: var(--btn);
+  padding: calc(8px * var(--scale)) calc(16px * var(--scale));
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+button:active { transform: translateY(1px); }
+
+button.primary { background: #ff8c40; color: #000000; }
+button.accent { background: var(--accent); color: #000000; }
+button.danger { background: var(--danger); }
+button.small { min-width: calc(86px * var(--scale)); }
+
+input[type="time"] {
+  width: calc(170px * var(--scale));
+  color: var(--accent);
+  background: #171c26;
+  text-align: center;
+  font-weight: 700;
+  border: calc(2px * var(--scale)) solid #3d4a60;
+  color-scheme: dark;
+}
+
+.list { display: flex; flex-direction: column; gap: calc(14px * var(--scale)); }
+
+.card {
+  background: var(--card);
+  border: calc(2px * var(--scale)) solid #3a3b42;
+  border-radius: calc(14px * var(--scale));
+  padding: calc(14px * var(--scale));
+}
+
+.card h2 {
+  margin: 0 0 calc(6px * var(--scale));
+  font-size: calc(30px * var(--scale));
+  color: var(--accent);
+}
+
+.dose, .note {
+  margin: 0 0 calc(4px * var(--scale));
+  font-size: calc(22px * var(--scale));
+  color: var(--text);
+}
+
+.note { color: var(--muted); font-size: calc(20px * var(--scale)); }
+
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: calc(10px * var(--scale));
+  margin-top: calc(10px * var(--scale));
+  padding: calc(6px * var(--scale));
+  border-radius: calc(10px * var(--scale));
+}
+
+.time-row.due {
+  outline: calc(4px * var(--scale)) solid var(--accent);
+}
+
+.time-row button {
+  flex: 1;
+  background: #4a4a51;
+  min-height: calc(64px * var(--scale));
+}
+
+.time-row button.taken {
+  background: var(--ok);
+  color: #000000;
+}
+
+footer {
+  margin-top: calc(20px * var(--scale));
+  color: var(--muted);
+  font-size: calc(18px * var(--scale));
+}
+
+@media (max-width: 600px) {
+  button, input[type="time"] { font-size: calc(20px * var(--scale)); }
+}

@@ -1,0 +1,110 @@
+<MedCard@GridLayout>:
+    cols: 1
+    size_hint_y: None
+    height: self.minimum_height
+    spacing: dp(6)
+    padding: dp(16)
+    canvas.before:
+        Color:
+            rgba: 0.14, 0.15, 0.17, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<TimeRow@BoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: dp(74)
+    spacing: dp(10)
+
+<RootWidget>:
+    orientation: 'vertical'
+    padding: dp(14)
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: 0.06, 0.06, 0.07, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Label:
+        text: 'НАПОМИНАЛКА ЛЕКАРСТВ'
+        font_size: '%dsp' % int(38 * app.font_scale)
+        bold: True
+        color: 1, 0.86, 0.12, 1
+        size_hint_y: None
+        height: dp(64 * app.font_scale)
+
+    Label:
+        id: status
+        text: app.status_text
+        font_size: '%dsp' % int(25 * app.font_scale)
+        color: 1, 1, 1, 1
+        size_hint_y: None
+        height: dp(44 * app.font_scale)
+        halign: 'center'
+        text_size: self.width, None
+
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: dp(78)
+        spacing: dp(10)
+        Button:
+            text: 'ОТКЛЮЧИТЬ' if app.service_on else 'ВКЛЮЧИТЬ'
+            font_size: '%dsp' % int(27 * app.font_scale)
+            bold: True
+            color: 0, 0, 0, 1
+            background_color: 1, 0.55, 0.25, 1
+            on_press: app.toggle_service()
+        Button:
+            text: 'ТЕСТ ЗВУКА'
+            font_size: '%dsp' % int(27 * app.font_scale)
+            bold: True
+            color: 1, 1, 1, 1
+            background_color: 0.18, 0.24, 0.34, 1
+            on_press: app.test_notification()
+
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: dp(70)
+        spacing: dp(10)
+        Button:
+            text: 'А−'
+            font_size: '%dsp' % int(28 * app.font_scale)
+            color: 1, 1, 1, 1
+            background_color: 0.18, 0.24, 0.34, 1
+            on_press: app.decrease_font()
+        Button:
+            text: 'А+ КРУПНЕЕ'
+            font_size: '%dsp' % int(28 * app.font_scale)
+            bold: True
+            color: 0, 0, 0, 1
+            background_color: 1, 0.86, 0.12, 1
+            on_press: app.increase_font()
+        Button:
+            text: 'СТОП ЗВУК'
+            font_size: '%dsp' % int(26 * app.font_scale)
+            color: 1, 1, 1, 1
+            background_color: 0.3, 0.17, 0.17, 1
+            on_press: app.stop_sound()
+
+    ScrollView:
+        bar_width: dp(12)
+        GridLayout:
+            id: meds_list
+            cols: 1
+            size_hint_y: None
+            height: self.minimum_height
+            spacing: dp(14)
+
+    Label:
+        text: 'Нажмите на время, чтобы изменить его. Нажмите «НЕ ПРИНЯТО», чтобы отметить приём.'
+        font_size: '%dsp' % int(22 * app.font_scale)
+        color: 0.8, 0.8, 0.82, 1
+        size_hint_y: None
+        height: dp(50 * app.font_scale)
+        halign: 'center'
+        text_size: self.width, None
